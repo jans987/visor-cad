@@ -1,6 +1,6 @@
-# Visor CAD básico
+# Visor CAD
 
-Abre archivos DWG y DXF en el navegador, mide distancias, longitudes, áreas y coordenadas.
+Programa CAD básico estilo AutoCAD que funciona en el navegador: abre DWG y DXF, dibuja (línea, polilínea, círculo, arco, rectángulo, texto, cotas), edita (desplazar, copiar, girar, simetría, escala, desfase, recortar, descomponer, borrar), mide distancias y áreas, y guarda en DXF.
 
 Usar: https://jans987.github.io/visor-cad
 
