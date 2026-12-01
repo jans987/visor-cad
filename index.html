@@ -614,7 +614,7 @@ const CMDS=[
  [['NUEVO','NEW'],async()=>{await stopTask();newDrawing()},1],[['ABRIR','OPEN'],()=>$('#file').click(),1],[['GUARDAR','SAVE','GUARDARCOMO','SAVEAS'],save,1]];
 const CMAP={};CMDS.forEach(c=>c[0].forEach(a=>CMAP[a]={name:c[0][0],fn:c[1],instant:c[2]}));
 async function runCmd(name){const k=name.toUpperCase().replace(/^[_\-.']+/,''),c=CMAP[k];if(!c){hist(`Comando desconocido "${name.toUpperCase()}".`);return}
- hist('Comando: '+c.name);if(c.instant){c.fn();return}await stopTask();lastCmd=k;setHand(false);runTask(c.fn)}
+ hist('Comando: '+c.name);if(c.instant){c.fn();return}await stopTask();win=null;lastCmd=k;setHand(false);runTask(c.fn)}
 
 /* ---------- medidas ---------- */
 const TN={dist:['D','Distancia'],len:['L','Longitud'],area:['A','Área'],obj:['O','Objeto'],pt:['P','Punto']};
@@ -826,7 +826,7 @@ function sampleDXF(){const o=[],w=(...a)=>o.push(...a);
  tx(5,6.7,.45,'SALA - COMEDOR');tx(3.75,12.3,.4,'DORMITORIO');tx(7.25,12.3,.4,'BAÑO');tx(5,-1.2,.45,'VEREDA');tx(5,-5.5,.35,'EJE DE VÍA');
  w(0,'MTEXT',8,'TEXTO',10,0,20,23.5,40,.7,71,7,1,'PLANO DE EJEMPLO\\PLote 01 · escala 1:100');w(0,'ENDSEC',0,'EOF');return o.join('\n')}
 function loadSample(){setDrawing(importDXF(sampleDXF()),'ejemplo.dxf');S.txtH=.3;const o=S.off,P=(x,y)=>[x-o[0],y-o[1]],cl=S.lay.findIndex(l=>l.name==='COTAS');
- S.ents.push({t:'dim',k:'h',p1:P(1.5,15),p2:P(8.5,15),p3:P(5,16.2),h:.3,li:cl,col:null},{t:'dim',k:'v',p1:P(1.5,4),p2:P(1.5,15),p3:P(.6,9.5),h:.3,li:cl,col:null});S.dirty=true;
+ S.ents.push({t:'dim',k:'h',p1:P(1.5,15),p2:P(8.5,15),p3:P(5,16.2),h:.3,li:cl,col:null},{t:'dim',k:'v',p1:P(1.5,4),p2:P(1.5,15),p3:P(.6,9.5),h:.3,li:cl,col:null});S.dirty=true;renderProps();
  hist('Plano de ejemplo en metros. Prueba: escribe REC y haz dos clics, o AA y luego O para medir el área de un objeto.');req()}
 renderTabs();resize();loadSample();prompt('Comando:');
 }
